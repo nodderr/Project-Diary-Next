@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f0e0c;
+  --foreground: #e0d8c8;
+  --card-bg: #181610;
+  --border-color: #2a2820;
+  --gold-accent: #e8c97e;
+  --gold-hover: #f5e3b5;
+  --muted-text: #8a8070;
+  --dim-text: #5a5448;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-serif: var(--font-playfair), serif;
+  
+  --color-gold: var(--gold-accent);
+  --color-gold-hover: var(--gold-hover);
+  --color-brand-bg: var(--background);
+  --color-card-bg: var(--card-bg);
+  --color-gold-border: var(--border-color);
+  --color-muted-text: var(--muted-text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0e0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2820;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8c97e;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Micro-animations and Utilities */
+.glass-panel {
+  background: rgba(24, 22, 16, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 201, 126, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #f5e3b5 0%, #e8c97e 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f5e3b5 0%, #e8c97e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hover-gold-grow {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-gold-grow:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-accent);
+  box-shadow: 0 4px 20px rgba(232, 201, 126, 0.08);
+}
+
+/* Custom Table Styles */
+.premium-table th {
+  font-size: 0.68rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 600;
+}
+
+.premium-table td {
+  padding: 12px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #1a1813;
+  vertical-align: middle;
+}
+
+/* Input Fields styling */
+.premium-input {
+  background-color: #13120e;
+  border: 1px solid var(--border-color);
+  color: #e0d8c8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+.premium-input:focus {
+  outline: none;
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 1px rgba(232, 201, 126, 0.25);
+  background-color: #181610;
+}
+
+/* Custom Alert Pill styles */
+.alert-warning-pill {
+  background-color: rgba(255, 85, 85, 0.08);
+  border: 1px solid rgba(255, 85, 85, 0.3);
+  color: #ff8080;
+}
+
+.alert-success-pill {
+  background-color: rgba(141, 216, 122, 0.08);
+  border: 1px solid rgba(141, 216, 122, 0.3);
+  color: #8dd87a;
 }
